@@ -115,7 +115,7 @@ export const work: Work[] = [
     role: 'Software engineer',
     when: '2012 – 2014',
     logo: img('logo-parkandco.png'),
-    text: 'Where I got my start.',
+    text: 'Where I got my real start: a New York digital agency building web applications for clients.',
   },
   {
     name: 'NBC Sports',
