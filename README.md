@@ -1,34 +1,30 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# atticuswhite.com
 
-## Getting Started
+Personal site, built with [Astro](https://astro.build). Pushing to `master` deploys to GitHub Pages.
 
-First, run the development server:
+## Preview locally
+
+You need Node 22 or newer (`nvm use` reads `.nvmrc`).
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:4321. The page reloads as you edit.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+To check the production build exactly as it will deploy:
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+```bash
+npm run build
+npm run preview
+```
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+## Where things live
 
-## Learn More
+- `src/data/site.ts`: everything on the home page (bio links, work, projects, products, socials).
+- `src/pages/index.astro`: the home page layout.
+- `src/content/blog/`: old blog posts as MDX. Their URLs stay at `/blog/<file-name>/`.
+- `public/images/site/`: headshot, logos and product images. `public/static/` keeps the old image paths the blog posts use.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Google Analytics loads only when `PUBLIC_GOOGLE_ANALYTICS_ID` is set. The deploy workflow fills it from the `GOOGLE_ANALYTICS_ID` repository secret.

@@ -1,0 +1,38 @@
+---
+import { chips } from '../data/site';
+interface Props {
+  id: keyof typeof chips;
+}
+const c = chips[Astro.props.id];
+---
+
+<a class="chip" href={c.href} style={`--c-light:${c.light};--c-dark:${c.dark}`}
+  ><img src={c.logo} alt="" width="16" height="16" />{c.name}</a
+>
+<style>
+  .chip {
+    --c: light-dark(var(--c-light), var(--c-dark));
+    display: inline;
+    padding: 2px 7px 2px 4px;
+    margin: 0 1px;
+    border-radius: 7px;
+    font-weight: 600;
+    color: var(--c);
+    text-decoration: none;
+    background: color-mix(in srgb, var(--c) 11%, transparent);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background 0.15s;
+  }
+  .chip:hover {
+    background: color-mix(in srgb, var(--c) 20%, transparent);
+  }
+  img {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    margin-right: 5px;
+    vertical-align: -3px;
+  }
+</style>

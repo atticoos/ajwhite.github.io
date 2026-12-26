@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
+---
+
+<Base
+  title={`Blog · ${site.name}`}
+  description="Older posts by Atticus White on JavaScript, React, AngularJS, Node and DevOps."
+>
+  <main class="wrap narrow">
+    <a class="back" href="/">← {site.name}</a>
+    <h1>Blog</h1>
+    <p class="lede">
+      Posts from 2014 to 2016, kept here for the people who still find them.
+    </p>
+    <ul>
+      {
+        posts.map((p) => (
+          <li>
+            <a href={`/blog/${p.id}/`}>
+              <b>{p.data.title}</b>
+            </a>
+            <span class="date">{fmt(p.data.date)}</span>
+            {p.data.excerpt && <p>{p.data.excerpt}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Base>
+<style>
+  .narrow {
+    max-width: 720px;
+  }
+  .back {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .back:hover {
+    color: var(--fg);
+  }
+  h1 {
+    font:
+      800 34px/1 'Inter Tight',
+      sans-serif;
+    letter-spacing: -0.02em;
+    margin: 28px 0 10px;
+  }
+  .lede {
+    color: var(--muted);
+    margin: 0 0 36px;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 16px;
+    margin-bottom: 24px;
+  }
+  li a {
+    text-decoration: none;
+  }
+  li a:hover b {
+    text-decoration: underline;
+  }
+  b {
+    font-weight: 600;
+  }
+  .date {
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  li p {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>

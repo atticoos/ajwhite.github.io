@@ -1,54 +1,24 @@
 {
   "name": "com.atticuswhite",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "export": "next export",
-    "start": "npm run dev",
-    "production": "npm start",
-    "lint": "next lint",
-    "postbuild": "next-sitemap",
-    "prettier": "prettier --write \"**/*.{js,jsx,json,ts,tsx}\"",
-    "prepare": "husky install"
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "prettier": "prettier --write \"**/*.{astro,js,ts,json,css,md,mdx}\""
   },
   "dependencies": {
-    "@emotion/react": "^11.10.0",
-    "@emotion/styled": "^11.10.0",
-    "@fortawesome/fontawesome-svg-core": "^6.1.2",
-    "@fortawesome/free-brands-svg-icons": "^6.1.2",
-    "@fortawesome/free-regular-svg-icons": "^6.1.2",
-    "@fortawesome/free-solid-svg-icons": "^6.1.2",
-    "@fortawesome/react-fontawesome": "^0.2.0",
-    "@mdx-js/loader": "^2.1.3",
-    "@mdx-js/react": "^2.1.3",
-    "@next/mdx": "^12.2.5",
-    "framer-motion": "^7.2.1",
-    "highlight.js": "^11.6.0",
-    "jquery": "3.2",
-    "lodash": "4.17",
-    "next": "12.2.5",
-    "next-sitemap": "^3.1.21",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "rehype-highlight": "^5.0.2",
-    "usehooks-ts": "^2.6.0"
+    "@astrojs/mdx": "8.2.0",
+    "@astrojs/sitemap": "3.7.7",
+    "@fortawesome/free-brands-svg-icons": "7.1.0",
+    "astro": "7.5.1"
   },
   "devDependencies": {
-    "@types/node": "18.7.13",
-    "@types/react": "18.0.17",
-    "@types/react-dom": "18.0.6",
-    "eslint": "8.23.0",
-    "eslint-config-next": "12.2.5",
-    "husky": "^8.0.1",
-    "lint-staged": "^13.0.3",
-    "prettier": "^2.7.1",
-    "typescript": "4.8.2"
-  },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx}": "eslint --cache --fix",
-    "*.{js,jsx,ts,tsx,json,css,md}": "prettier --write"
+    "prettier": "^3.3.3",
+    "prettier-plugin-astro": "^0.14.1"
   }
 }
