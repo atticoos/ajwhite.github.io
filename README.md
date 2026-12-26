@@ -4,7 +4,7 @@ Personal site, built with [Astro](https://astro.build). Pushing to `master` depl
 
 ## Preview locally
 
-You need Node 22 or newer (`nvm use` reads `.nvmrc`).
+You need Node 22.23.4 or newer, which Astro requires (`nvm use` reads `.nvmrc`).
 
 ```bash
 npm install
