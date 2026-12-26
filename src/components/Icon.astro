@@ -1,0 +1,27 @@
+---
+import {
+  faGithub,
+  faXTwitter,
+  faLinkedin,
+  faInstagram,
+} from '@fortawesome/free-brands-svg-icons';
+
+const icons = {
+  github: faGithub,
+  x: faXTwitter,
+  linkedin: faLinkedin,
+  instagram: faInstagram,
+};
+interface Props {
+  name: keyof typeof icons;
+}
+const [w, h, , , path] = icons[Astro.props.name].icon;
+---
+
+<svg
+  class="icon"
+  viewBox={`0 0 ${w} ${h}`}
+  aria-hidden="true"
+  fill="currentColor"
+  ><path d={Array.isArray(path) ? path.join(' ') : path}></path></svg
+>

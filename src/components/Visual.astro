@@ -1,0 +1,223 @@
+---
+import type { Visual } from '../data/site';
+interface Props {
+  visual: Visual;
+}
+const { visual: v } = Astro.props;
+---
+
+{
+  v.kind === 'image' && (
+    <div class="thumb">
+      <img
+        class={v.darkSrc ? 'lt' : undefined}
+        src={v.src}
+        alt={v.alt}
+        loading="lazy"
+        style={v.position ? `object-position:${v.position}` : undefined}
+      />
+      {v.darkSrc && (
+        <img class="dk" src={v.darkSrc} alt={v.alt} loading="lazy" />
+      )}
+    </div>
+  )
+}
+{
+  v.kind === 'cronometer' && (
+    <div
+      class="thumb mock cm"
+      role="img"
+      aria-label="Claude answering a nutrition question with cronometer-mcp"
+    >
+      <div class="mi">
+        <div class="q">How much protein do I have left today?</div>
+        <div class="a">
+          <span class="tool">cronometer · get_daily_nutrition</span>
+          <div class="ans">48 g to go. You've logged 92 of 140 g.</div>
+          <div class="bar">
+            <>
+              <span>Protein</span>
+              <i>
+                <b style="width:66%" />
+              </i>
+            </>
+          </div>
+          <div class="bar">
+            <>
+              <span>Carbs</span>
+              <i>
+                <b style="width:73%;background:#60a5fa" />
+              </i>
+            </>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+{
+  v.kind === 'opendocket' && (
+    <div
+      class="thumb mock od"
+      role="img"
+      aria-label="OpenDocket case summary sketch"
+    >
+      <div class="mi">
+        <>
+          <div class="k">Case summary</div>
+          <div class="t" />
+          <div class="t s" />
+        </>
+        <>
+          <div class="h">What's happening</div>
+          <div class="l" />
+          <div class="l s" />
+        </>
+        <>
+          <div class="h">Why it matters</div>
+          <div class="l" />
+        </>
+        <>
+          <div class="h">How it affects you</div>
+          <div class="l s" />
+        </>
+      </div>
+    </div>
+  )
+}
+<style>
+  .thumb {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--tile);
+    aspect-ratio: 4 / 3;
+  }
+  .thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .thumb .dk {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .thumb .lt {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .thumb .dk {
+    display: block;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .thumb .lt {
+      display: none;
+    }
+    :global(:root:not([data-theme='light'])) .thumb .dk {
+      display: block;
+    }
+  }
+  .mock {
+    font-family: system-ui, sans-serif;
+    container-type: inline-size;
+  }
+  .mi {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    padding: 7cqw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cm {
+    background: #0b1410;
+    color: #e6f2ec;
+  }
+  .cm .mi {
+    gap: 4cqw;
+  }
+  .q {
+    align-self: flex-end;
+    background: #1d2b25;
+    border-radius: 4cqw;
+    padding: 2.6cqw 4cqw;
+    font-size: max(7px, 5.4cqw);
+    max-width: 85%;
+  }
+  .a {
+    font-size: max(7px, 5.2cqw);
+  }
+  .tool {
+    display: inline-block;
+    font:
+      max(6px, 4cqw) / 1.2 ui-monospace,
+      monospace;
+    color: #34d399;
+    background: #052e1b;
+    border-radius: 2cqw;
+    padding: 1.2cqw 2.4cqw;
+    margin-bottom: 2.4cqw;
+  }
+  .ans {
+    margin: 0 0 3cqw;
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: 22% 1fr;
+    align-items: center;
+    gap: 3cqw;
+    font-size: max(6px, 4.2cqw);
+    color: #9fb8ad;
+    margin-top: 1.6cqw;
+  }
+  .bar i {
+    display: block;
+    height: 2.4cqw;
+    min-height: 3px;
+    border-radius: 9px;
+    background: #1d2b25;
+  }
+  .bar b {
+    display: block;
+    height: 100%;
+    border-radius: 9px;
+    background: #34d399;
+  }
+  .od {
+    background: linear-gradient(160deg, #1c1a2e, #13121d);
+  }
+  .od .mi {
+    gap: 2cqw;
+  }
+  .k {
+    font-size: max(6px, 4.4cqw);
+    color: #b4a7ff;
+  }
+  .t {
+    height: 5cqw;
+    width: 88%;
+    border-radius: 2px;
+    background: #ece9ff;
+  }
+  .t.s {
+    width: 60%;
+    margin-bottom: 2cqw;
+  }
+  .h {
+    font:
+      italic max(6px, 4.6cqw) / 1.2 Georgia,
+      serif;
+    color: #cfc6ff;
+    margin-top: 2cqw;
+  }
+  .l {
+    height: 2.4cqw;
+    min-height: 3px;
+    width: 94%;
+    border-radius: 2px;
+    background: #3a3658;
+  }
+  .l.s {
+    width: 70%;
+  }
+</style>
